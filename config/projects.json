@@ -19,5 +19,12 @@
         "desc": "一款类 IWanna（I Wanna Be The Guy）风格的 2D 横板跑酷游戏",
         "techs": ["Unity","C#","Git"],
         "link": "https://github.com/ATMLuck/Iwanna"
+    },
+    {
+        "icon": "img/icons/arrows-counterclockwise.svg",
+        "title": "AutoSZUWeb",
+        "desc": "深圳大学校园网自动登录工具。支持登录系统后自启，后台检测断网并重新认证，适用于教学办公区和宿舍区。",
+        "techs": ["C++17", "CMake", "Windows", "macOS 11+"],
+        "link": "https://github.com/ATMLuck/AutoSZUWeb"
     }
 ]
