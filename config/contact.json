@@ -3,6 +3,7 @@
     "email": "E-mail:2025270055@mails.szu.edu.cn",
     "socials": [
         { "icon": "img/icons/github.svg", "title": "GitHub", "url": "https://github.com/ATMLuck" },
-        { "icon": "img/icons/xiaohongshu.svg", "title": "小红书", "url": "https://www.xiaohongshu.com/user/profile/675c8461000000001801fabd" }
+        { "icon": "img/icons/xiaohongshu.svg", "title": "小红书", "url": "https://www.xiaohongshu.com/user/profile/675c8461000000001801fabd" },
+        { "icon": "img/icons/musical-note.svg", "title": "抖音", "url": "https://www.douyin.com/user/MS4wLjABAAAA5W7FRr_gy7z2R2s8gJW7lL5JnaBlrdLKw5JE1Kyb-qvh08K_MrdDHmVrIN6o4oLc" }
     ]
 }
