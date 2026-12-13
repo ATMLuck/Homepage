@@ -2,121 +2,119 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>个人主页</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ATMLuck 的个人主页，分享二次元创作、开发项目与日常。">
+    <title>ATMLuck的AGC小屋 | 个人主页</title>
+    <link rel="icon" href="img/icons/mascot.svg">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <script src="js/main.js" defer></script>
 </head>
-<body>
-    <!-- 加载动画 -->
-    <div class="loader" id="loader">
-        <div class="loader-spinner"></div>
-    </div>
-
-    <!-- 鼠标跟随光效 -->
-    <div class="cursor-glow" id="cursorGlow"></div>
-
-    <!-- 粒子背景 -->
-    <div class="particles" id="particles"></div>
-
-    <!-- 樱花花瓣 -->
-    <div class="sakura-container" id="sakuraContainer"></div>
-
-    <!-- 导航栏 -->
-    <nav>
-        <div class="logo">
-            <div class="logo-icon"></div>
-            <span></span>
+<body id="home">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#home"><img src="img/icons/mascot.svg" alt="" width="48" height="45"><span>ATMLuck的AGC小屋</span></a>
+            <nav id="navigation" aria-label="主导航">
+                <a href="#home" aria-current="location"><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#home"/></svg>首页</a>
+                <a href="#skills"><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#bolt"/></svg>技能</a>
+                <a href="#projects"><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#layers"/></svg>项目</a>
+                <a href="#contact"><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#mail"/></svg>联系</a>
+            </nav>
+            <div class="header-tools">
+                <a class="github-link" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer" hidden><img src="img/icons/github.svg" width="23" height="23" alt=""></a>
+                <button class="theme-toggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+                    <svg class="icon" aria-hidden="true"><use class="day-icon" href="img/icons/coast.svg#moon"/><use class="night-icon" href="img/icons/coast.svg#sun"/></svg>
+                </button>
+                <button class="menu-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="navigation"><span></span></button>
+            </div>
         </div>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        <ul class="nav-links" id="navLinks">
-            <!-- 导航由JS动态生成 -->
-        </ul>
-        <div class="nav-overlay" id="navOverlay"></div>
-    </nav>
+    </header>
 
     <main>
-        <!-- Hero 区域 -->
-        <section class="hero" id="home">
-            <div class="hero-container">
-                <div class="character-display">
-                    <div class="character-ring"></div>
-                    <div class="character-ring"></div>
-                    <div class="character-ring"></div>
-                    <div class="character-img" id="characterImg">
-                        <!-- 头像由JS加载 -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="seascape" role="img" aria-label="海边的樱奈子，蓝色双马尾和樱花随风飘扬">
+                <div class="glints" aria-hidden="true"></div>
+            </div>
+            <div class="petals" aria-hidden="true"></div>
+            <div class="wrap">
+                <div class="hero-copy">
+                    <svg class="plane" aria-hidden="true" viewBox="0 0 212 98" fill="none">
+                        <path d="M2 84c62-3 93-61 62-56-38 7 1 102 103 13" stroke="currentColor" stroke-linecap="round" stroke-dasharray="4 6" stroke-width="2.2"/>
+                        <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <path d="m143 26 65-22-28 52-13-19-10 8 2-14Z" fill="var(--panel)"/>
+                            <path d="M159 31 208 4l-41 33-10 8Z" fill="currentColor"/>
+                            <path d="m167 37 13 19 28-52Z" fill="#6acffa" fill-opacity=".5"/>
+                        </g>
+                    </svg>
+                    <p class="greeting">
+                        <svg class="icon" aria-hidden="true"><use class="day-icon" href="img/icons/coast.svg#sun"/><use class="night-icon" href="img/icons/coast.svg#moon"/></svg>
+                        <span id="greeting">欢迎来到我的小屋喵~</span>
+                    </p>
+                    <h1 id="hero-title">ATM<span>Luck<svg class="brush" viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17Q60 -1 211 3Q227 5 227 9Q107 6 3 20Z"/><path d="M100 17q57-9 110-5l-1 3q-46-1-109 5Z"/></svg></span><svg class="icon sparkle" aria-hidden="true"><use href="img/icons/coast.svg#spark"/></svg></h1>
+                    <p class="roles">二次元爱好者 <i aria-hidden="true"></i> C++/C#</p>
+                    <p class="description"><span>一名热爱二次元文化的学生，喜欢用代码创造美好的事物。</span><span>梦想是构建一个充满科技与幻想的数字世界，</span><span>在这里分享我的创作与日常~ 喵~ <svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#paw"/></svg></span></p>
+                    <ul class="tags">
+                        <li><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#laptop"/></svg>后端开发</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#palette"/></svg>素描绘画</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#game"/></svg>游戏爱好者</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#video"/></svg>视频剪辑</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#music"/></svg>音乐</li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a href="#projects" class="button button-primary">探索作品<svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#right"/></svg></a>
+                        <a href="#contact" class="button button-ghost"><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#mail"/></svg>联系我</a>
                     </div>
                 </div>
-                <div class="hero-content">
-                    <div class="greeting">
-                        <img src="img/icons/sparkles.svg" class="greeting-icon" alt="">
-                        <span id="greetingText"></span>
-                    </div>
-                    <h1 class="typing-text" id="typingText"></h1>
-                    <p class="hero-description"></p>
-                    <div class="hero-tags">
-                        <!-- 标签由JS动态生成 -->
-                    </div>
-                    <div class="cta-buttons">
-                        <!-- 按钮由JS动态生成 -->
-                    </div>
-                </div>
+            </div>
+            <div class="art-controls">
+                <button class="motion-toggle" type="button" title="暂停首页动效" aria-label="暂停首页动效" hidden>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="pause" d="M8 5v14M16 5v14" stroke-width="3.5"/>
+                        <path class="play" d="M6 4l13 8-13 8z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="view-art" type="button" title="欣赏完整插画" aria-label="欣赏完整插画" aria-haspopup="dialog">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4"/><circle cx="12" cy="12" r="4"/></svg>
+                </button>
+            </div>
+            <svg class="waves" viewBox="0 0 1440 92" preserveAspectRatio="none" aria-hidden="true">
+                <path opacity=".46" d="M0 12Q192 63 405 40T900 43T1440 11V92H0Z"/>
+                <path opacity=".62" d="M0 30Q200 12 438 44T912 48T1440 32V92H0Z"/>
+                <path d="M0 48C230 88 394 25 656 56S1065 94 1440 43V92H0Z"/>
+            </svg>
+            <a class="scroll" href="#skills" aria-label="向下滚动到技能树"><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#down"/></svg></a>
+        </section>
+
+        <section class="skills wrap" id="skills" aria-labelledby="skills-title">
+            <h2 class="section-title" id="skills-title"><span>技能树</span><small>SKILLS</small></h2>
+            <div class="skills-grid"></div>
+        </section>
+
+        <section class="projects" id="projects" aria-labelledby="projects-title">
+            <div class="wrap">
+                <h2 class="section-title" id="projects-title"><span>作品展示</span><small>PROJECTS</small></h2>
+                <div class="projects-grid"></div>
             </div>
         </section>
 
-        <!-- 技能区域 -->
-        <section class="skills-section" id="skills">
-            <h2 class="section-title">技能树 <img src="img/icons/sparkles.svg" class="section-title-icon" alt=""></h2>
-            <div class="skills-grid">
-                <!-- 技能卡片由JS动态生成 -->
-            </div>
-        </section>
-
-        <!-- 项目展示 -->
-        <section class="projects-section" id="projects">
-            <h2 class="section-title">作品展示 <img src="img/icons/rocket.svg" class="section-title-icon" alt=""></h2>
-            <div class="projects-grid">
-                <!-- 项目卡片由JS动态生成 -->
-            </div>
-        </section>
-
-        <!-- 时间线 -->
-    <!--
-        <section class="timeline-section" id="timeline">
-            <h2 class="section-title">成长历程 <img src="img/icons/open-book.svg" class="section-title-icon" alt=""></h2>
-            <div class="timeline">
-                
-            </div>
-        </section>
-    -->
-
-        <!-- 联系区域 -->
-        <section class="contact-section" id="contact">
-            <h2 class="section-title">联系我 <img src="img/icons/love-letter.svg" class="section-title-icon" alt=""></h2>
-            <div class="contact-container">
-                <div class="contact-card">
-                    <div class="cat-ears">
-                        <div class="cat-ear"></div>
-                        <div class="cat-ear"></div>
-                    </div>
-                    <p class="contact-desc"></p>
-                    <p class="contact-email"></p>
-                    <div class="social-links">
-                        <!-- 社交链接由JS动态生成 -->
-                    </div>
-                </div>
+        <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+            <div class="letter">
+                <h2 id="contact-title">联系我 <svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#mail"/></svg></h2>
+                <div class="contact-info"></div>
+                <img src="img/letter.webp" class="postcat" width="720" height="720" loading="lazy" alt="樱奈子递来了一封信">
             </div>
         </section>
     </main>
-
-    <!-- 页脚 -->
-    <footer>
-        <p class="footer-text"></p>
+    <footer class="site-footer">
+        <span>ATMLuck的AGC小屋 | 陇ICP备2026004953号-1 | 2026</span>
+        <a href="#home" aria-label="返回顶部" title="返回顶部"><svg class="icon" aria-hidden="true"><use href="img/icons/coast.svg#down"/></svg></a>
     </footer>
-
-    <script src="js/main.js"></script>
+    <dialog class="art-dialog" aria-label="樱奈子的海边插画">
+        <div role="img" aria-label="樱奈子在海边回头微笑"></div>
+        <button type="button" aria-label="关闭插画" autofocus>×</button>
+    </dialog>
+    <div class="notice" role="status"></div>
 </body>
 </html>

@@ -1,6 +1,7 @@
 [
     {
         "icon": "img/icons/cherry-blossom.svg",
+        "cover": "assistant",
         "title": "樱奈子QQ智能聊天AI助手",
         "desc": "基于开源框架和QQNT打造的二次元AI助手",
         "techs": ["Python", "Linux", "Docker"],
@@ -8,6 +9,7 @@
     },
     {
         "icon": "img/icons/house.svg",
+        "cover": "cottage",
         "title": "ATMLuck的AGC小屋",
         "desc": "我的个人主页项目，展示了我的技能、作品和联系方式。",
         "techs": ["HTML", "CSS", "JavaScript", "NginX"],
@@ -15,6 +17,7 @@
     },
     {
         "icon": "img/icons/cat-face.svg",
+        "cover": "islands",
         "title": "Iwanna",
         "desc": "一款类 IWanna（I Wanna Be The Guy）风格的 2D 横板跑酷游戏",
         "techs": ["Unity","C#","Git"],
@@ -22,6 +25,11 @@
     },
     {
         "icon": "img/icons/arrows-counterclockwise.svg",
+        "cover": "campus",
+        "docs": [
+            { "label": "使用指南", "link": "./user_manual.html" },
+            { "label": "架构与 API", "link": "./Architecture_and_API.html" }
+        ],
         "title": "AutoSZUWeb",
         "desc": "深圳大学校园网自动登录工具。支持登录系统后自启，后台检测断网并重新认证，适用于教学办公区和宿舍区。",
         "techs": ["C++17", "CMake", "Windows", "macOS 11+"],

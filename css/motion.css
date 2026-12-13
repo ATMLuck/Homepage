@@ -1,0 +1,232 @@
+/* 仅首页引用。原画、正文、链接始终独立于动效层。 */
+.motion-toggle .play, .motion-off .motion-toggle .pause { display: none; }
+.motion-off .motion-toggle .play { display: block; }
+.motion-off { scroll-behavior: auto; }
+:root:not(.motion-on), :root:not(.motion-on) *, :root:not(.motion-on) *::before, :root:not(.motion-on) *::after {
+    animation: none !important;
+    transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .art-controls .motion-toggle:not([hidden]) { display: none; }
+}
+
+/* 系统关闭动画、脚本不可用或用户暂停时，不留下半透明的特效。 */
+.glints, .petals, .star-burst { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .motion-on :is(.glints, .petals, .star-burst) { display: block; }
+}
+:is(.hero.offstage, body:has(.art-dialog[open]) .hero) *,
+:is(.hero.offstage, body:has(.art-dialog[open]) .hero) *::before,
+:is(.hero.offstage, body:has(.art-dialog[open]) .hero) *::after { animation-play-state: paused !important; }
+
+/* 先落笔，再点亮署名旁的星星。 */
+@keyframes arrive {
+    from { opacity: .25; translate: 0 18px; }
+}
+.hero-copy:where(.in-view) > :where(.greeting, h1, .roles, .description, .tags, .hero-actions) {
+    animation: arrive .58s cubic-bezier(.2,.8,.3,1) backwards;
+}
+.hero-copy h1 { animation-delay: 60ms; }
+.hero-copy .roles { animation-delay: 110ms; }
+.hero-copy .description { animation-delay: 150ms; }
+.hero-copy .tags { animation-delay: 200ms; }
+.hero-copy .hero-actions { animation-delay: 250ms; }
+.in-view .brush { transform-origin: left; animation: autograph .55s .25s cubic-bezier(.2,.7,.35,1) backwards; }
+@keyframes autograph { from { scale: 0 1; } }
+.sparkle { animation: wink 4.8s .65s ease-in-out infinite; }
+@keyframes wink {
+    0% { transform: scale(1) rotate(0); }
+    10% { transform: scale(.58) rotate(40deg); }
+    19% { transform: scale(1.22) rotate(90deg); }
+    28%, 100% { transform: scale(1) rotate(90deg); }
+}
+.plane { overflow: visible; }
+.plane > path { animation: draw-trail 1.8s linear infinite; }
+.plane g { transform-box: fill-box; transform-origin: center; animation: glide 5s ease-in-out infinite; }
+@keyframes draw-trail { to { stroke-dashoffset: -20; } }
+@keyframes glide {
+    25% { transform: translate(5px, -6px) rotate(-5deg); }
+    70% { transform: translate(-5px, 7px) rotate(6deg); }
+}
+
+/* 近处花瓣跟随海风，远处的闪光固定在原画坐标上。 */
+.petals, .glints {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    pointer-events: none;
+}
+.petals {
+    /* 与原画一起压在渐变云雾下，正文位置自然淡出。 */
+    z-index: -3;
+    mask-image: radial-gradient(ellipse 14% 27% at 70% 32%, transparent 28%, #000 95%);
+}
+.petals i {
+    position: absolute;
+    top: -28px;
+    width: var(--size);
+    aspect-ratio: .7;
+    background: linear-gradient(135deg, #fff3f9 0%, #ffa3c5 52%, #ff78ad 90%);
+    border-radius: 52% 48% 48% 52% / 32% 34% 66% 68%;
+    clip-path: polygon(0 0, 36% 0, 49% 18%, 68% 0, 100% 0, 100% 100%, 0 100%);
+    animation: fall var(--flight) linear infinite, tumble var(--spin) ease-in-out infinite;
+    animation-delay: var(--phase);
+}
+.petals i:nth-child(4n) { animation-direction: normal, reverse; filter: blur(1.2px); }
+.petals i:nth-child(3n) { filter: blur(.6px); }
+@keyframes fall {
+    from { translate: 0 0; opacity: 0; }
+    13%, 78% { opacity: .8; }
+    to { translate: var(--drift) calc(100cqh + 60px); opacity: 0; }
+}
+@keyframes tumble {
+    0% { transform: translateX(-18px) rotate(15deg) rotateX(10deg); }
+    30% { transform: translateX(18px) rotate(115deg) rotateX(136deg); }
+    55% { transform: translateX(6px) rotate(190deg) rotateX(177deg); }
+    80% { transform: translateX(-26px) rotate(296deg) rotateX(310deg); }
+    100% { transform: translateX(-18px) rotate(375deg) rotateX(370deg); }
+}
+
+.glints i {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    color: white;
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #56e8ff);
+    animation: twinkle var(--cycle) ease-in-out infinite;
+    animation-delay: var(--phase);
+}
+.glints i::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: currentColor;
+    clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 39%);
+}
+@keyframes twinkle {
+    0%, 50%, 100% { transform: scale(.22); opacity: .05; }
+    66% { transform: scale(1.1); opacity: 1; }
+    81% { transform: scale(.55); opacity: .55; }
+}
+[data-theme=night] .glints::before, [data-theme=night] .glints::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 54%;
+    width: clamp(64px, 9cqw, 154px);
+    height: 2px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, white, #acecff 15%, transparent);
+    filter: drop-shadow(0 0 4px #75ceff);
+    opacity: 0;
+    transform-origin: left;
+    animation: meteor 9s .4s linear infinite;
+}
+[data-theme=night] .glints::after {
+    left: 95%;
+    top: 6%;
+    animation-duration: 13s;
+    animation-delay: 4.5s;
+}
+@keyframes meteor {
+    0% { opacity: 0; transform: rotate(-27deg) scaleX(.1); }
+    3% { opacity: 1; }
+    7% { transform: translate(-11cqw, 10cqh) rotate(-27deg) scaleX(1); }
+    13%, 100% { opacity: 0; transform: translate(-21cqw, 19cqh) rotate(-27deg) scaleX(.25); }
+}
+
+/* 波形两边都留出余量，平移时不会露出接缝。 */
+.hero .waves { width: 130%; left: -15%; bottom: -2px; }
+.waves path { transform-origin: 50% 100%; animation: tide 10s ease-in-out infinite alternate; }
+.waves path:nth-child(2) { animation-duration: 7s; animation-direction: alternate-reverse; }
+.waves path:last-child { animation-duration: 13s; animation-delay: -5s; }
+@keyframes tide {
+    from { transform: translateX(-10%) scaleY(.82); }
+    to { transform: translateX(10%) scaleY(1.14); }
+}
+@media (max-width: 760px) {
+    .petals {
+        height: var(--photo-height);
+        mask-image: radial-gradient(ellipse 23% 28% at 58% 32%, transparent 25%, #000 99%);
+    }
+    .petals i:nth-child(n+8) { display: none; }
+    .petals i, .glints i { width: calc(var(--size) * .75); }
+    .glints i { height: calc(var(--size) * .75); }
+}
+
+/* 精确指针才启用视差，插画四周留少量出血。 */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .motion-on .seascape {
+        scale: 1.018;
+        transform-origin: 50% 35%;
+        transition: translate .65s ease-out;
+    }
+    .motion-on .plane { transition: translate .45s ease-out; }
+}
+
+/* 点按插画处短暂出现猫爪和六颗星，不占用链接点击区域。 */
+.star-burst {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 4px #136acd70);
+}
+.star-burst .icon {
+    position: absolute;
+    color: #fff;
+    width: 18px;
+    height: 18px;
+    animation: scatter .72s ease-out both;
+}
+.star-burst .icon:first-child {
+    width: 32px;
+    height: 32px;
+    animation-name: paw-print;
+}
+.star-burst .icon:nth-child(2) { --turn: 8deg; }
+.star-burst .icon:nth-child(3) { --turn: 68deg; }
+.star-burst .icon:nth-child(4) { --turn: 128deg; }
+.star-burst .icon:nth-child(5) { --turn: 188deg; }
+.star-burst .icon:nth-child(6) { --turn: 248deg; }
+.star-burst .icon:nth-child(7) { --turn: 308deg; }
+.star-burst .icon:nth-child(even) { color: #ffdb61; }
+.star-burst .icon:nth-child(3n) { color: #ffb4da; }
+@keyframes scatter {
+    from { transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-8px) scale(0); }
+    34% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-42px) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-65px) scale(.1); }
+}
+@keyframes paw-print {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(.15) rotate(-32deg); }
+    30%, 56% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(12deg); }
+    to { opacity: 0; transform: translate(-50%, -95%) scale(.8) rotate(5deg); }
+}
+
+/* 卡片只在首度滚入时错开出现，悬停和键盘焦点共享扫光。 */
+.in-view:not(.hero-copy) { animation: arrive .6s var(--lag, 0s) cubic-bezier(.2,.8,.3,1) backwards; }
+.in-view .track i { animation: fill .85s var(--lag, 0s) ease-out backwards; }
+@keyframes fill { from { transform: scaleX(0); } }
+@media (min-width: 761px) {
+    :is(.skill-card, .project):nth-child(even) { --lag: .09s; }
+}
+@media (min-width: 1161px) {
+    .skill-card:nth-child(4n+3) { --lag: .18s; }
+    .skill-card:nth-child(4n+4) { --lag: .27s; }
+}
+.project-cover { position: relative; }
+.project-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, #ffffff57, transparent 65%);
+    transform: translateX(-100%);
+}
+.project:is(:hover, :focus-within) .project-cover::after { animation: shine .78s ease-out; }
+@keyframes shine { to { transform: translateX(100%); } }
+.letter.in-view .postcat { animation: deliver 1s ease-out; }
+@keyframes deliver {
+    0%, 100% { rotate: 0deg; }
+    32% { rotate: -9deg; }
+    60% { rotate: 5deg; }
+    80% { rotate: -2deg; }
+}

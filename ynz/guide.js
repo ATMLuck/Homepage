@@ -10,6 +10,7 @@ const sections = [
 
 const tabs = document.getElementById('guide-tabs');
 const content = document.getElementById('guide-content');
+const guide = document.getElementById('guide');
 const cache = new Map();
 let requestId = 0;
 
@@ -23,7 +24,8 @@ async function showSection(id, scroll) {
     tabs.querySelectorAll('.guide-tab').forEach(tab => {
         tab.setAttribute('aria-current', String(tab.dataset.section === item.id));
     });
-    content.innerHTML = '<p class="loading">正在加载使用指南…</p>';
+    // 请求期间保留原文高度，避免窄屏下分类按钮随页面收缩而跳动。
+    content.setAttribute('aria-busy', 'true');
 
     try {
         let html = cache.get(item.id);
@@ -41,7 +43,11 @@ async function showSection(id, scroll) {
         console.error('指南内容加载失败：', error);
     }
 
-    if (scroll) document.getElementById('guide').scrollIntoView({ block: 'start' });
+    content.removeAttribute('aria-busy');
+    if (scroll) {
+        const withinGuide = guide.getBoundingClientRect().top < window.innerHeight;
+        guide.scrollIntoView({ block: 'start', behavior: withinGuide ? 'instant' : 'auto' });
+    }
 }
 
 function syncHash(scroll) {
