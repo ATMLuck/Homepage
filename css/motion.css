@@ -11,9 +11,9 @@
 }
 
 /* 系统关闭动画、脚本不可用或用户暂停时，不留下半透明的特效。 */
-.glints, .petals, .star-burst { display: none; }
+.glints, .petals { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-    .motion-on :is(.glints, .petals, .star-burst) { display: block; }
+    .motion-on :is(.glints, .petals) { display: block; }
 }
 :is(.hero.offstage, body:has(.art-dialog[open]) .hero) *,
 :is(.hero.offstage, body:has(.art-dialog[open]) .hero) *::before,
@@ -162,43 +162,6 @@
         transition: translate .65s ease-out;
     }
     .motion-on .plane { transition: translate .45s ease-out; }
-}
-
-/* 点按插画处短暂出现猫爪和六颗星，不占用链接点击区域。 */
-.star-burst {
-    position: absolute;
-    pointer-events: none;
-    filter: drop-shadow(0 1px 4px #136acd70);
-}
-.star-burst .icon {
-    position: absolute;
-    color: #fff;
-    width: 18px;
-    height: 18px;
-    animation: scatter .72s ease-out both;
-}
-.star-burst .icon:first-child {
-    width: 32px;
-    height: 32px;
-    animation-name: paw-print;
-}
-.star-burst .icon:nth-child(2) { --turn: 8deg; }
-.star-burst .icon:nth-child(3) { --turn: 68deg; }
-.star-burst .icon:nth-child(4) { --turn: 128deg; }
-.star-burst .icon:nth-child(5) { --turn: 188deg; }
-.star-burst .icon:nth-child(6) { --turn: 248deg; }
-.star-burst .icon:nth-child(7) { --turn: 308deg; }
-.star-burst .icon:nth-child(even) { color: #ffdb61; }
-.star-burst .icon:nth-child(3n) { color: #ffb4da; }
-@keyframes scatter {
-    from { transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-8px) scale(0); }
-    34% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-42px) scale(1); }
-    to { opacity: 0; transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-65px) scale(.1); }
-}
-@keyframes paw-print {
-    from { opacity: 0; transform: translate(-50%, -50%) scale(.15) rotate(-32deg); }
-    30%, 56% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(12deg); }
-    to { opacity: 0; transform: translate(-50%, -95%) scale(.8) rotate(5deg); }
 }
 
 /* 卡片只在首度滚入时错开出现，悬停和键盘焦点共享扫光。 */

@@ -1,6 +1,6 @@
 # 图标素材来源
 
-海岸主题的站标 `mascot.svg` 和线条图标 `coast.svg` 是为本站绘制的 SVG。其余 SVG 图标用于替代原页面中的 Emoji 图标，均为开源许可素材，通过 [Iconify API](https://api.iconify.design/) 抓取。
+海岸主题的站标 `mascot.svg`、线条图标 `coast.svg`、纸飞机指针 `cursor-plane.svg` 和猫爪指针 `cursor-paw.svg` 是为本站绘制的 SVG。其余 SVG 图标用于替代原页面中的 Emoji 图标，均为开源许可素材，通过 [Iconify API](https://api.iconify.design/) 抓取。
 
 ## 素材集
 

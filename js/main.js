@@ -67,52 +67,28 @@ function initMotion() {
     const hero = document.querySelector('.hero');
     const scene = hero.querySelector('.seascape');
     const plane = hero.querySelector('.plane');
-    const toggle = hero.querySelector('.motion-toggle');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
-    let paused = false;
-    try {
-        paused = localStorage.getItem('atmluck-motion') === 'off';
-    } catch {
-        // 禁用存储时仍可在当前页面控制动效。
-    }
 
     function resetParallax() {
         scene.style.translate = '';
         plane.style.translate = '';
     }
-    function syncMotion() {
-        const active = !paused && !reduced.matches;
-        root.classList.toggle('motion-on', active);
-        root.classList.toggle('motion-off', !active);
-        toggle.hidden = reduced.matches;
-        toggle.title = paused ? '开启首页动效' : '暂停首页动效';
-        toggle.setAttribute('aria-label', toggle.title);
-        if (active && !hero.querySelector('.petals i')) populateScene(hero);
-        if (!active) {
+    document.addEventListener('motionchange', () => {
+        if (root.classList.contains('motion-on')) {
+            if (!hero.querySelector('.petals i')) populateScene(hero);
+        } else {
             resetParallax();
             // 已经看过的标题和卡片在恢复播放时保持原位。
             document.querySelectorAll('.in-view').forEach(el => el.classList.remove('in-view'));
         }
-    }
-    toggle.addEventListener('click', () => {
-        paused = !paused;
-        syncMotion();
-        try {
-            localStorage.setItem('atmluck-motion', paused ? 'off' : 'on');
-        } catch {
-            // 浏览器不允许持久化。
-        }
     });
-    reduced.addEventListener('change', syncMotion);
     finePointer.addEventListener('change', resetParallax);
     hero.querySelector('.hero-copy').classList.add('in-view');
-    syncMotion();
     sceneObserver?.observe(hero);
     sceneObserver?.observe(document.querySelector('.letter'));
 
     hero.addEventListener('pointermove', event => {
-        if (paused || reduced.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
+        if (!root.classList.contains('motion-on') || !finePointer.matches || event.pointerType !== 'mouse') return;
         const bounds = hero.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width - .5;
         const y = (event.clientY - bounds.top) / bounds.height - .5;
@@ -120,20 +96,6 @@ function initMotion() {
         plane.style.translate = `${x * 28}px ${y * 18}px`;
     }, { passive: true });
     hero.addEventListener('pointerleave', resetParallax);
-
-    hero.addEventListener('click', event => {
-        if (paused || reduced.matches || event.target.closest('a, button, .hero-copy')) return;
-        if (event.clientY > scene.getBoundingClientRect().bottom) return;
-        const bounds = hero.getBoundingClientRect();
-        const burst = document.createElement('span');
-        burst.className = 'star-burst';
-        burst.setAttribute('aria-hidden', 'true');
-        burst.style.left = event.clientX - bounds.left + 'px';
-        burst.style.top = event.clientY - bounds.top + 'px';
-        burst.innerHTML = icon('paw') + icon('spark').repeat(6);
-        hero.append(burst);
-        setTimeout(() => burst.remove(), 850);
-    });
 }
 
 function renderSkills(container, skills) {
@@ -141,9 +103,9 @@ function renderSkills(container, skills) {
         <article class="skill-card">
             <h3>${imageOrEmoji(skill.icon)}${skill.name}</h3>
             <p>${(skill.desc || '').replaceAll(',', ', ')}</p>
-            <div class="level">
-                <span class="track"><i style="width: ${skill.level}%"></i></span>
-                ${skill.level}%
+            <div class="track" role="meter" aria-label="${skill.name}熟练度"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="${skill.level}">
+                <i style="width: ${skill.level}%"></i>
             </div>
         </article>`).join('');
 

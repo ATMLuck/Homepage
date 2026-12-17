@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <path id="mitten" d="M7 12V4.4a2.4 2.4 0 0 1 4.8 0V9c1.5-2 4-1.3 4.2.9 1.7-1.6 4-.6 4.2 1.5.5 4.1-1.2 6.3-2.6 8v1.1H8.4v-1.7c-1.8-1.5-4.8-4.7-5.1-6.3C2.8 9.9 5.5 9.5 7 12Z"/>
+  </defs>
+  <g fill="white" stroke-linejoin="round">
+    <use href="#mitten" stroke="white" stroke-width="3.8"/>
+    <use href="#mitten" stroke="#114e9c" stroke-width="1.6"/>
+    <rect x="7.7" y="18.5" width="10.6" height="3.4" rx="1.6" fill="#60d9ff" stroke="#114e9c" stroke-width="1.4"/>
+    <g fill="#ff8fab">
+      <ellipse cx="9.4" cy="5.2" rx="1.13" ry="1.65"/>
+      <ellipse cx="13.7" cy="10.4" rx="1.04" ry="1.3"/>
+      <ellipse cx="17.8" cy="11.9" rx="1" ry="1.25"/>
+      <path d="M9.7 15.2c.8-1.7 1.6-3 3-3s2.5 1.3 3.3 3c.9 2-1 2.8-3.2 1.9-2.2.9-4-.1-3.1-1.9Z"/>
+    </g>
+  </g>
+</svg>

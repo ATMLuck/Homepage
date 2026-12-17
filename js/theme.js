@@ -2,7 +2,9 @@
 (() => {
     const root = document.documentElement;
     const key = 'atmluck-theme';
+    const motionKey = 'atmluck-motion';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
 
     function setTheme(night) {
         root.dataset.theme = night ? 'night' : 'day';
@@ -13,13 +15,40 @@
         }
     }
 
+    // 首页的暂停选择也适用于其他页面的指针特效和主题过渡。
+    function syncMotion() {
+        const active = !paused && !reduced.matches;
+        root.classList.toggle('motion-on', active);
+        root.classList.toggle('motion-off', !active);
+        const button = document.querySelector('.motion-toggle');
+        if (button) {
+            button.hidden = reduced.matches;
+            button.title = paused ? '开启动效' : '暂停动效';
+            button.setAttribute('aria-label', button.title);
+        }
+        document.dispatchEvent(new Event('motionchange'));
+    }
+
     try {
+        paused = localStorage.getItem(motionKey) === 'off';
         setTheme(localStorage.getItem(key) === 'night');
     } catch {
         setTheme(false);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        syncMotion();
+        reduced.addEventListener('change', syncMotion);
+        document.querySelector('.motion-toggle')?.addEventListener('click', () => {
+            paused = !paused;
+            syncMotion();
+            try {
+                localStorage.setItem(motionKey, paused ? 'off' : 'on');
+            } catch {
+                // 禁用存储时仍可在当前页面控制动效。
+            }
+        });
+
         const toggle = document.querySelector('.theme-toggle');
         const scene = document.querySelector('.seascape');
         const canSweep = document.startViewTransition && CSS.registerProperty &&
@@ -41,7 +70,7 @@
         }
 
         function motionAllowed() {
-            return !reduced.matches && !root.classList.contains('motion-off') && !document.hidden;
+            return root.classList.contains('motion-on') && !document.hidden;
         }
 
         async function transitionTo(toNight) {
@@ -60,10 +89,9 @@
             const { left, top, width, height } = toggle.getBoundingClientRect();
             root.style.setProperty('--theme-origin', `${left + width / 2}px ${top + height / 2}px`);
             try {
-                const transition = document.startViewTransition(() => {
-                    root.classList.add('theme-wipe');
-                    setTheme(toNight);
-                });
+                // 在截取旧画面前隐藏拖尾，避免快照里留下一道静止的光带。
+                root.classList.add('theme-wipe');
+                const transition = document.startViewTransition(() => setTheme(toNight));
                 await transition.finished;
             } finally {
                 root.classList.remove('theme-wipe');
@@ -112,6 +140,11 @@
             syncTheme();
         });
         window.addEventListener('storage', event => {
+            if (event.key === motionKey) {
+                paused = event.newValue === 'off';
+                syncMotion();
+                return;
+            }
             if (event.key !== key) return;
             night = event.newValue === 'night';
             syncTheme();

@@ -279,8 +279,7 @@ body:has(.art-dialog[open]) { overflow: hidden; }
     word-break: keep-all;
     overflow-wrap: anywhere;
 }
-.level { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: .9rem; font-weight: 900; }
-.track { background: var(--line); height: 8px; border-radius: 9px; flex: 1; }
+.track { margin-top: auto; background: var(--line); height: 8px; border-radius: 9px; }
 .track i {
     display: block;
     height: 100%;
@@ -522,7 +521,6 @@ body:has(.art-dialog[open]) { overflow: hidden; }
     .skill-card h3 { flex-direction: column; align-items: flex-start; font-size: 1.03rem; }
     .skill-card img { width: 36px; height: 36px; }
     .skills-grid { gap: 12px; }
-    .level { gap: 6px; }
     .track { height: 6px; }
     .email { font-size: clamp(.8rem, 4vw, 1.04rem); }
     .email button { width: 26px; }

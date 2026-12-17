@@ -62,6 +62,22 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; padding: 0; border: 0; cursor: pointer; }
+/* 原生指针的热点分别在机头和指尖，移动不依赖动画帧。 */
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+    html { cursor: url('../img/icons/cursor-plane.svg') 2 2, auto; }
+    a[href], button:enabled, summary { cursor: url('../img/icons/cursor-paw.svg') 9 2, pointer; }
+    pre, code, [contenteditable="true"], .doc-content :is(p, li, td), .guide-content p { cursor: text; }
+    button:disabled { cursor: not-allowed; }
+}
+.pointer-fx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 40;
+}
+.theme-wipe .pointer-fx, .motion-off .pointer-fx { display: none; }
 img { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--bright); outline-offset: 4px; }
 ::selection { background: #a6e5ff; color: #12315a; }
